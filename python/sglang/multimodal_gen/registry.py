@@ -30,13 +30,13 @@ if TYPE_CHECKING:
 from sglang.multimodal_gen.configs.pipeline_configs import (
     FastHunyuanConfig,
     FluxPipelineConfig,
+    Hunyuan1_5Config,
     HunyuanConfig,
     WanI2V480PConfig,
     WanI2V720PConfig,
     WanT2V480PConfig,
     WanT2V720PConfig,
     ZImagePipelineConfig,
-    HunyuanImage3PipelineConfig,
 )
 from sglang.multimodal_gen.configs.pipeline_configs.base import PipelineConfig
 from sglang.multimodal_gen.configs.pipeline_configs.flux import (
@@ -74,9 +74,9 @@ from sglang.multimodal_gen.configs.sample.flux import (
 from sglang.multimodal_gen.configs.sample.glmimage import GlmImageSamplingParams
 from sglang.multimodal_gen.configs.sample.hunyuan import (
     FastHunyuanSamplingParam,
+    Hunyuan1_5SamplingParams,
     HunyuanSamplingParams,
 )
-from sglang.multimodal_gen.configs.sample.hunyuan_image_3 import HunyuanImage3SamplingParams
 from sglang.multimodal_gen.configs.sample.ltx_2 import LTX2SamplingParams
 from sglang.multimodal_gen.configs.sample.mova import (
     MOVA_360P_SamplingParams,
@@ -464,12 +464,15 @@ def _register_configs():
             "FastVideo/FastHunyuan-diffusers",
         ],
     )
-    # Hunyuan Image 3
+    # Hunyuan Video 1.5
     register_configs(
-        sampling_param_cls=HunyuanImage3SamplingParams,
-        pipeline_config_cls=HunyuanImage3PipelineConfig,
+        sampling_param_cls=Hunyuan1_5SamplingParams,
+        pipeline_config_cls=Hunyuan1_5Config,
+        hf_model_paths=[
+            "hunyuanvideo-community/HunyuanVideo-1.5-Distilled-1080p",
+        ],
         model_detectors=[
-            lambda path: "hunyuan" in path.lower() and ("image-3" in path.lower() or "image3" in path.lower()),
+            lambda path: "hunyuan" in path.lower() and "1.5" in path.lower(),
         ],
     )
     # Wan

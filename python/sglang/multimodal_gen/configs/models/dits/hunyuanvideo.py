@@ -182,3 +182,33 @@ class HunyuanVideoConfig(DiTConfig):
     arch_config: DiTArchConfig = field(default_factory=HunyuanVideoArchConfig)
 
     prefix: str = "Hunyuan"
+
+
+@dataclass
+class HunyuanVideo1_5ArchConfig(HunyuanVideoArchConfig):
+    # Overrides for 1.5 Distilled 1080p model
+    patch_size: int = 1
+    patch_size_t: int = 1
+    in_channels: int = 98
+    out_channels: int = 32
+
+    num_attention_heads: int = 16
+    attention_head_dim: int = 128
+
+    num_layers: int = 54
+    num_single_layers: int = 0
+
+    rope_axes_dim: tuple[int, int, int] = (16, 56, 56)
+    rope_theta: int = 256
+
+    text_embed_dim: int = 3584
+    pooled_projection_dim: int = 1152
+
+    mlp_ratio: float = 4.0
+    guidance_embeds: bool = False
+
+
+@dataclass
+class HunyuanVideo1_5Config(DiTConfig):
+    arch_config: DiTArchConfig = field(default_factory=HunyuanVideo1_5ArchConfig)
+    prefix: str = "HunyuanVideo_1_5"

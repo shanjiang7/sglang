@@ -39,3 +39,29 @@ class HunyuanVAEArchConfig(VAEArchConfig):
 @dataclass
 class HunyuanVAEConfig(VAEConfig):
     arch_config: VAEArchConfig = field(default_factory=HunyuanVAEArchConfig)
+
+
+@dataclass
+class HunyuanVideo1_5VAEArchConfig(HunyuanVAEArchConfig):
+    # HunyuanVideo 1.5 VAE specifics
+    in_channels: int = 3
+    out_channels: int = 3
+    latent_channels: int = 32
+    block_out_channels: tuple[int, ...] = (128, 256, 512, 1024, 1024)
+    layers_per_block: int = 2
+    act_fn: str = "silu"
+    norm_num_groups: int = 32
+    scaling_factor: float = 1.03682
+    spatial_compression_ratio: int = 16
+    temporal_compression_ratio: int = 4
+    mid_block_add_attention: bool = True
+
+    # Specifics from 1.5 config
+    downsample_match_channel: bool = True
+    upsample_match_channel: bool = True
+
+
+@dataclass
+class HunyuanVideo1_5VAEConfig(VAEConfig):
+    arch_config: VAEArchConfig = field(default_factory=HunyuanVideo1_5VAEArchConfig)
+    prefix: str = "hunyuan_video_1_5_vae"

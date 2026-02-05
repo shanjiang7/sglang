@@ -8,13 +8,19 @@ from typing import TypedDict
 import torch
 
 from sglang.multimodal_gen.configs.models import DiTConfig, EncoderConfig, VAEConfig
-from sglang.multimodal_gen.configs.models.dits import HunyuanVideoConfig
+from sglang.multimodal_gen.configs.models.dits import (
+    HunyuanVideo1_5Config,
+    HunyuanVideoConfig,
+)
 from sglang.multimodal_gen.configs.models.encoders import (
     BaseEncoderOutput,
     CLIPTextConfig,
     LlamaConfig,
 )
-from sglang.multimodal_gen.configs.models.vaes import HunyuanVAEConfig
+from sglang.multimodal_gen.configs.models.vaes import (
+    HunyuanVAEConfig,
+    HunyuanVideo1_5VAEConfig,
+)
 from sglang.multimodal_gen.configs.pipeline_configs.base import (
     ModelTaskType,
     PipelineConfig,
@@ -110,5 +116,12 @@ class FastHunyuanConfig(HunyuanConfig):
     # Override HunyuanConfig defaults
     flow_shift: int = 17
 
-    # No need to re-specify guidance_scale or embedded_cfg_scale as they
-    # already have the desired values from HunyuanConfig
+
+@dataclass
+class Hunyuan1_5Config(HunyuanConfig):
+    """Configuration for HunyuanVideo 1.5 pipeline."""
+
+    # Overrides
+    dit_config: DiTConfig = field(default_factory=HunyuanVideo1_5Config)
+    vae_config: VAEConfig = field(default_factory=HunyuanVideo1_5VAEConfig)
+    flow_shift: int = 7

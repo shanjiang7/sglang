@@ -53,3 +53,8 @@ class HunyuanSamplingParams(SamplingParams):
 @dataclass
 class FastHunyuanSamplingParam(HunyuanSamplingParams):
     num_inference_steps: int = 6
+
+
+@dataclass
+class Hunyuan1_5SamplingParams(HunyuanSamplingParams):
+    guidance_scale: float = 6.0

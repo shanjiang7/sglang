@@ -92,4 +92,8 @@ class HunyuanVideoPipeline(ComposedPipelineBase):
         )
 
 
-EntryClass = HunyuanVideoPipeline
+class HunyuanVideo1_5Pipeline(HunyuanVideoPipeline):
+    pipeline_name = "HunyuanVideo1_5Pipeline"
+
+
+EntryClass = [HunyuanVideoPipeline, HunyuanVideo1_5Pipeline]
